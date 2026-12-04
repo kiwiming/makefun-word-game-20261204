@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — a falling-tiles word game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>LETTERFALL</h1>
+    <p class="subtitle">Letter tiles rain from the sky. Catch them in words before the board fills up.</p>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li><b>Letter tiles fall</b> into 7 columns. Type letters on your keyboard or <b>click tiles</b> to spell a word.</li>
+      <li>Press <b>Enter</b> (or the Score button) to submit. The word must be on the list <b>and</b> spelled from tiles on the board.</li>
+      <li>Scored tiles vanish; the tiles above drop down. Longer words and rare letters pay more.</li>
+      <li><b>The twist — chain bonus:</b> start your next word with the last letter of the word you just scored and earn <b>+25</b>.</li>
+      <li>Each level has a <b>bonus letter</b> worth double points. Reach the target score to level up — tiles fall faster.</li>
+      <li>If a column <b>fills to the top</b>, its tiles are cleared and you lose a life. Lose all 3 lives and the game ends.</li>
+    </ol>
+    <button id="btn-start" class="big">▶ Start playing</button>
+    <button id="btn-back" class="secondary">← Back to game</button>
+    <p class="hint">Keyboard: letters to spell · Enter to score · Backspace to undo · Esc to clear</p>
+  </section>
+
+  <!-- Playing screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div id="hud">
+      <span class="stat">Score <b id="score">0</b></span>
+      <span class="stat">Level <b id="level">1</b></span>
+      <span class="stat">Target <b id="target">150</b></span>
+      <span class="stat">Lives <span class="lives" id="lives">♥♥♥</span></span>
+      <span class="stat">Bonus letter <b id="bonus-letter">E</b> ×2</span>
+    </div>
+    <p id="last-word">No word yet — spell your first!</p>
+    <p id="chain-note"></p>
+    <div id="board" role="grid" aria-label="Falling letter tiles"></div>
+    <div id="word-panel">
+      <div id="current-word" class="word">—</div>
+      <p id="word-hint" class="hint">Type letters or click tiles to spell a word.</p>
+    </div>
+    <p id="message"></p>
+    <div class="controls">
+      <button id="btn-submit">✓ Score word (Enter)</button>
+      <button id="btn-clear" class="secondary">Clear (Esc)</button>
+      <button id="btn-mute" class="secondary">🔊 Sound on</button>
+      <button id="btn-how" class="secondary">How to play</button>
+    </div>
+  </section>
+
+  <!-- Game-over screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h2>Game over</h2>
+    <p id="over-reason"></p>
+    <div class="big-score"><span id="final-score">0</span></div>
+    <p>Words scored: <b id="final-words">0</b> · Best score: <b id="best-score">0</b></p>
+    <button id="btn-restart" class="big">↻ Play again</button>
+    <p class="hint">Tip: chain your words — start each new word with the last letter of the one before it.</p>
+  </section>
+
+  <footer>Letterfall — an original word game. No network, no sign-up, just letters.</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
